@@ -181,4 +181,10 @@ public class Move {
         }
         return false;
     }
-}
+    // Remastered normalized, axis-safe movement; preserves legacy API.
+    public boolean stepToward(int targetX, int targetY, int step) {
+        double dx=targetX-x1, dy=targetY-y1, distance=Math.hypot(dx,dy);
+        if(distance<=step){x1=targetX;y1=targetY;xdiv=dx;ydiv=dy;return true;}
+        xdiv=dx*step/distance;ydiv=dy*step/distance;
+        x1+=(int)Math.round(xdiv);y1+=(int)Math.round(ydiv);return false;
+    }}

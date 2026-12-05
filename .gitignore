@@ -1,1 +1,7 @@
 /out/
+
+/tools/
+/build/
+/dist/
+/patch-remaster.ps1
+/test-ui.ps1
