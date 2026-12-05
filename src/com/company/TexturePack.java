@@ -30,7 +30,7 @@ final class TexturePack {
  if(id==3){machine(155,205,340,315,1);machine(660,200,330,315,0);pipe(470,250,660,250,26);sign(545,100,"RELAY / 04");}
  if(id==4){for(int i=0;i<9;i++)line(0+i*160,505,200+i*130,280,"494d43",3);machine(170,300,215,210,0);metal(720,235,285,270,"827b63","383f39");sign(755,185,"SKY TRANSIT");}
  g.setPaint(new GradientPaint(0,505,c("756751"),0,720,c("292824")));g.fillRect(0,505,1280,215);for(int y=510;y<720;y+=(y-470)/5+9)line(0,y,1280,y,"3a342a",2);for(int x=-900;x<2100;x+=110)line(640+(x-640)/5,505,x,720,"4c4334",2);rect(0,495,1280,13,"302d26");
- if(id>0)door(5,218);if(id<4)door(1149,218);grit(1280,720,28000);
+ if(id>0)door(5,218);door(1149,218);grit(1280,720,28000);
  g.setPaint(new RadialGradientPaint(new Point2D.Float(640,350),730,new float[]{0f,.65f,1f},new Color[]{new Color(0,0,0,0),new Color(0,0,0,0),new Color(18,16,13,150)}));g.fillRect(0,0,1280,720);save(b,"room"+id);}
  static void sprite(String name)throws Exception{BufferedImage b=start(160,160,name.hashCode());switch(name){case "robot":line(55,91,46,132,"292824",17);line(100,91,109,132,"292824",17);metal(32,128,35,15,"a68b56","51463a");metal(96,128,35,15,"a68b56","51463a");line(48,68,24,105,"352d26",13);line(108,68,132,105,"352d26",13);metal(47,55,66,65,"b49a68","594a37");gear(80,85,18);metal(39,12,82,52,"ae9b71","51493b");ellipse(50,27,24,22,"262d2a");ellipse(86,27,24,22,"262d2a");ellipse(56,32,11,11,"b7e0b0");ellipse(92,32,11,11,"b7e0b0");line(79,12,79,3,"544639",4);ellipse(75,0,9,9,"debc66");break;
  case "wrench":g.rotate(-.63,80,80);metal(69,34,22,108,"c0aa7b","625a49");ellipse(52,12,56,55,"ab9a73");g.setComposite(AlphaComposite.Clear);g.fillRect(73,5,14,30);g.setComposite(AlphaComposite.SrcOver);break;
@@ -42,5 +42,5 @@ final class TexturePack {
  case "hatch":metal(15,35,130,100,"8b7454","39362d");gear(80,85,29);break;
  case "valve":gear(80,80,57);for(int i=0;i<4;i++){double a=i*Math.PI/2;line(80,80,80+(int)(42*Math.cos(a)),80+(int)(42*Math.sin(a)),"8b5541",11);}ellipse(69,69,22,22,"c6a363");break;
  }save(b,name);}
- public static void main(String[] args)throws Exception{Files.createDirectories(Path.of("textures"));for(int i=0;i<5;i++)scene(i);for(String s:new String[]{"robot","wrench","wire","coil","fuse","cell","badge","hatch","valve"})sprite(s);System.out.println("Generated 14 original PNG textures");}
+ public static void main(String[] args)throws Exception{Files.createDirectories(Path.of("textures"));for(int i=0;i<5;i++)scene(i);for(String s:new String[]{"robot","wrench","wire","coil","fuse","cell","badge","hatch","valve"})sprite(s);ExtendedArt.finish();RobotArt.generate();Soundscape.generate();System.out.println("Generated 32 original PNG textures");}
 }

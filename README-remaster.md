@@ -1,12 +1,24 @@
-# SERGE / The Last Signal
-A native Windows point-and-click adventure based on the original Serge Java Swing repository.
-## Play
-Launch `dist/Serge/Serge.exe`. Keep the entire Serge directory; it contains the Java runtime and app/textures. No separate Java installation is required.
-Left-click objects and doors; the robot approaches before interacting. Click an inventory item and then an object, or click two compatible inventory items to combine them. Right-click cancels selection. H displays a hint; Esc opens the menu. Progress is saved automatically.
-## Assets
-`textures/` holds 5 backgrounds (1280x720) and 9 transparent sprite PNGs (160x160). The same files are in `dist/Serge/app/textures/` and `dist/Serge-textures.zip`. Replacing them does not require recompilation. Generated using original Java2D drawing code in TexturePack.java.
-## Build
-Use a JDK 21 under tools/jdk/<jdk folder>, then run powershell -ExecutionPolicy Bypass -File build-remaster.ps1.
-The build compiles all legacy and new Java sources, generates textures, checks game logic and a full click-handler route, renders previews, and packages an executable app image. To preserve custom art, skip the --art command in the build script.
-## Scope
-Playable first chapter: five rooms, two mechanical puzzles, inventory crafting and a complete ending. The original source is retained except for the entry point and added movement method. The chapter uses a new Swing panel and quest-state class; legacy scenes/minigames are not part of this chapter. Artwork is procedural and stylized, not hand-painted production art.
+# SERGE / Последний сигнал — 2.0
+Завершённый короткий point-and-click квест на Java Swing на базе исходного репозитория Serge. Маленький ремонтный робот пробуждается в промышленном городе, потерявшем связь после наводнения. Восстановите давление, питание, транзит, насос и главный передатчик.
+## Запуск
+Откройте dist/Serge/Serge.exe либо распакуйте весь dist/Serge-Windows.zip. Не переносите EXE отдельно от папок app и runtime: Java уже включена в сборку. Сеть и установка Java не нужны.
+## Управление
+- ЛКМ по объекту: робот подходит и взаимодействует.
+- ЛКМ по предмету в инвентаре, затем по объекту или второму предмету: использование / комбинация.
+- ПКМ: отмена выбора. H: подсказка. Esc: меню. M: звук. L: язык (RU/EN).
+- Состояние квеста сохраняется автоматически. Сохранение первой главы переносится в 2.0.
+## Содержание
+9 комнат, 2 NPC, 12 типов предметов, 5 механических/логических задач (давление, реле, замок, сеть труб, звёздный код), сюжетное завершение. Есть обратные переходы.
+## Пакеты ресурсов
+- textures/: 9 фонов, 1 финальная иллюстрация и 22 прозрачных PNG спрайта (в том числе кадры робота).
+- audio/: оригинальные звуки ambience.wav (24 секунды, цикл) и click.wav.
+- dist/Serge/app/textures/ и dist/Serge/app/audio/: заменяемые файлы в готовой игре.
+- dist/Serge-textures.zip и dist/Serge-audio.zip: отдельные архивы ресурсов.
+Сохраняйте имена, пропорции и расположение объектов; фон 1280x720, спрайты 160x160. Ресурсы загружаются при запуске.
+## Сборка
+JDK 21 в tools/jdk/<папка JDK>. Команда: powershell -ExecutionPolicy Bypass -File build-remaster.ps1
+Для сборки со своими ресурсами: powershell -ExecutionPolicy Bypass -File build-remaster.ps1 -KeepAssets
+Скрипт компилирует код, при необходимости генерирует ресурсы, запускает тест модели квеста и полный тест обработчиков кликов, сохраняет превью в build/previews и собирает автономный Windows EXE и три архива.
+## Архитектура
+Makaka — точка входа; Move — адаптация оригинального движения; QuestState — состояние и сохранение; RemasterDisplay — интерфейс и первые комнаты; FinalChapter — продолжение сюжета; TexturePack, ExtendedArt, RobotArt — исходники процедурной графики; Soundscape — синтез звуков; LocaleText — локализация.
+Оригинальные исходники и ресурсы сохранены; старые мини-игры не включены в новую сюжетную линию. Графика оригинальная, процедурно нарисована в стилизованной стимпанковой манере, не ручная живопись.

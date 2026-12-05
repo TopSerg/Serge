@@ -5,3 +5,5 @@
 /dist/
 /patch-remaster.ps1
 /test-ui.ps1
+
+/extend-remaster.ps1
